@@ -1,0 +1,112 @@
+:root {
+  --text: #f4f5f7;
+  --hover: rgba(255, 255, 255, .13);
+  --pressed: rgba(255, 255, 255, .20);
+  --cover: rgba(255, 255, 255, .09);
+  --accent: #8bd7ff;
+  --track: rgba(255, 255, 255, .19);
+}
+:root[data-theme="light"] {
+  --text: #202124;
+  --hover: rgba(0, 0, 0, .07);
+  --pressed: rgba(0, 0, 0, .13);
+  --cover: rgba(0, 0, 0, .06);
+  --accent: #006cb4;
+  --track: rgba(0, 0, 0, .17);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+body { font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; color: var(--text); user-select: none; }
+.bar { display: flex; align-items: center; gap: 9px; width: 100%; height: 100%; padding: 0 2px; }
+.cover { position: relative; flex: 0 0 min(32px, calc(100vh - 12px)); width: min(32px, calc(100vh - 12px)); height: min(32px, calc(100vh - 12px)); border-radius: 5px; overflow: hidden; background: var(--cover); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-fallback { display: block; width: calc(100% - 6px); height: calc(100% - 6px); margin: 3px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: .60; }
+.controls { display: flex; flex: 0 0 auto; align-items: center; gap: 1px; padding: 2px; border-radius: 7px; background: transparent; }
+#toggle { background: transparent; }
+#toggle:hover:not(:disabled), #toggle.is-hovered:not(:disabled) { background: var(--hover); }
+#toggle:active:not(:disabled), #toggle.is-pressed:not(:disabled) { background: var(--pressed); }
+button { display: grid; place-items: center; width: 28px; height: min(30px, calc(100vh - 2px)); padding: 4px; border: 0; border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+button:hover:not(:disabled), button.is-hovered:not(:disabled) { background: var(--hover); }
+button:active:not(:disabled), button.is-pressed:not(:disabled) { background: var(--pressed); }
+button:focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
+button:disabled { opacity: .35; cursor: default; }
+button svg { width: 18px; height: 18px; max-height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#toggle .play-icon { fill: currentColor; stroke-width: 1; }
+#toggle .pause-icon { display: none; stroke-width: 3; }
+#toggle[data-playing="true"] .play-icon { display: none; }
+#toggle[data-playing="true"] .pause-icon { display: block; }
+.lyric-panel { --progress-height: 14px; min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.lyrics { min-width: 0; padding: 1px 0; font-size: 14px; font-weight: 400; line-height: normal; white-space: nowrap; overflow: hidden; color: var(--lyric-color, var(--text)); transform: translateY(var(--lyric-offset, 0px)); }
+.lyric-text { display: inline-block; position: relative; white-space: pre; vertical-align: top; }
+.lyrics[data-timing="word"] .lyric-text {
+  /* Paint each glyph once. A second text layer doubles antialiased edges. */
+  background-image: linear-gradient(to right,
+    var(--lyric-accent, var(--accent)) 0 var(--sung-width, 0px),
+    var(--lyric-color, var(--text)) var(--sung-width, 0px) 100%);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+.lyrics:not([data-timing="word"]) .lyric-text { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.lyrics[data-placeholder="true"] { opacity: .65; }
+.progress-row { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; height: var(--progress-height); }
+.progress-row[hidden] { display: none; }
+.lyric-panel[data-waiting="true"] .lyrics { transform: none; }
+.progress { position: relative; height: var(--progress-height); flex: 1; min-width: 8px; margin: 0 3px; cursor: pointer; touch-action: none; outline: none; }
+.progress[data-available="false"] { visibility: hidden; }
+.progress-track { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; height: 3px; border-radius: 2px; overflow: hidden; background: var(--track); }
+.progress-fill { height: 100%; width: 100%; background: var(--lyric-accent, var(--accent)); transform: scaleX(0); transform-origin: left; border-radius: inherit; }
+.progress-thumb { position: absolute; left: var(--progress-pct, 0%); top: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; border-radius: 50%; background: var(--lyric-accent, var(--accent)); opacity: 0; pointer-events: none; }
+.progress:hover .progress-thumb, .progress.is-hovered .progress-thumb, .progress.is-dragging .progress-thumb, .progress:focus-visible .progress-thumb { opacity: 1; }
+.progress:focus-visible { outline: 1px solid var(--lyric-accent, var(--accent)); outline-offset: 1px; border-radius: 3px; }
+.playback-time { flex: 0 0 auto; font-size: 10px; line-height: var(--progress-height); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: .8; }
+@media (max-height: 35px) {
+  .cover { width: min(26px, calc(100vh - 4px)); height: min(26px, calc(100vh - 4px)); flex-basis: min(26px, calc(100vh - 4px)); }
+  .bar { padding-top: 0; padding-bottom: 0; gap: 7px; }
+  button { height: min(27px, calc(100vh - 2px)); }
+  .lyric-panel { --progress-height: 10px; gap: 1px; }
+  .lyrics { padding: 0; }
+}
+@media (max-width: 320px) {
+  .bar { gap: 7px; }
+  .cover { width: 24px; height: 24px; flex-basis: 24px; }
+  button { width: 24px; }
+  .progress-row { gap: 4px; }
+  .playback-time { font-size: 9px; }
+}
+
+
+/* Metadata is independent of the controls and of the lyric viewport. */
+.song-info { flex: 0 0 auto; width: var(--info-width, 0px); max-width: var(--info-cap, 220px); transition: width 250ms ease; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+.song-info[hidden], .song-artist[hidden] { display: none; }
+.song-title { min-width: 0; overflow: hidden; white-space: nowrap; text-align: left; line-height: var(--title-line-height, 15px); font-size: var(--title-font-size, 12px); font-weight: 600; color: var(--title-color, var(--text)); }
+.song-title-text { display: inline-block; width: max-content; vertical-align: top; white-space: pre; }
+.song-title[data-overflow="true"] .song-title-text { animation: title-marquee var(--title-duration, 5s) linear infinite alternate; }
+.song-artist { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--artist-font-size, 10px); line-height: var(--artist-line-height, 12px); color: var(--text); opacity: .7; }
+@keyframes title-marquee {
+  0%, 18% { transform: translateX(0); }
+  82%, 100% { transform: translateX(var(--title-travel, 0px)); }
+}
+@media (max-height: 35px) { .controls { padding: 0; } }
+
+/* The controls share the left player group; lyrics always occupy the remainder. */
+.player-group { position: relative; display: flex; align-items: center; flex: 0 0 auto; gap: 9px; min-width: 0; }
+.player-group .cover { order: 0; }
+.player-group .controls { order: 1; }
+.player-group .song-info { order: 2; }
+.player-group .controls, .player-group .cover, .player-group .song-info { transition: opacity 180ms ease; }
+.player-group .song-info { transition: width 250ms ease, opacity 180ms ease; }
+#songArtistText { white-space: pre; }
+.lyric-divider { flex: 0 0 1px; height: min(24px, calc(100vh - 10px)); background: currentColor; opacity: .18; border-radius: 1px; }
+@media (max-height: 35px), (max-width: 320px) { .player-group { gap: 7px; } }
+@media (prefers-reduced-motion: reduce) { .player-group .song-info, .player-group .cover, .player-group .controls { transition: none; } }
+
+/* Locked sleep: the cover is the only live target. */
+.cover .folia-icon { object-fit: contain; }
+.cover .folia-icon[hidden], .cover[data-wake="true"] #cover { display: none; }
+.cover[data-wake="true"][data-has-icon="true"] .cover-fallback { visibility: hidden; }
+.cover[data-wake="true"], .cover[data-open="true"] { cursor: pointer; }
+.cover[data-wake="true"].is-hovered { background: var(--hover); }
+.cover[data-wake="true"].is-pressed { background: var(--pressed); }
+.cover[data-waking="true"] { opacity: .6; }
+
+/* A waiting frame never paints cached album art, even during image load. */
+.cover[data-wake="true"] #cover { display: none !important; }

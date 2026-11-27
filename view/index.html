@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src * data: blob: file: folia-local-cover: folia-cover:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Folia 任务栏迷你播放器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="bar" aria-label="任务栏迷你播放器">
+    <div class="player-group" id="playerGroup">
+    <div class="cover" id="coverBox">
+      <svg class="cover-fallback" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 22V10l12-3v12M13 12l12-3"/><ellipse cx="9" cy="22" rx="4" ry="3"/><ellipse cx="21" cy="19" rx="4" ry="3"/></svg>
+      <img id="foliaIcon" class="folia-icon" alt="Folia" hidden draggable="false">
+      <img id="cover" alt="专辑封面" draggable="false" hidden>
+    </div>
+    <div class="song-info" id="songInfo" hidden>
+      <div class="song-title" id="songTitle"><span id="songTitleText" class="song-title-text"></span></div>
+      <div class="song-artist" id="songArtist" hidden><span id="songArtistText"></span></div>
+    </div>
+    <nav class="controls" id="controls" aria-label="播放控制">
+      <button type="button" data-action="previous" aria-label="上一曲" title="上一曲" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L8 12l11 7Z"/></svg></button>
+      <button type="button" data-action="toggle" id="toggle" aria-label="播放" title="播放" disabled><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button type="button" data-action="next" aria-label="下一曲" title="下一曲" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l11 7-11 7Z"/></svg></button>
+    </nav>
+    </div>
+    <div class="lyric-divider" aria-hidden="true"></div>
+    <section class="lyric-panel" data-waiting="true" aria-label="歌词与播放进度">
+      <div class="lyrics" id="lyrics" data-placeholder="true" aria-label="夕暮，似春风醉晚霞，不经意间盈笑回眸。" title="夕暮，似春风醉晚霞，不经意间盈笑回眸。" aria-live="off"><span id="lyricText" class="lyric-text" aria-hidden="true">夕暮，似春风醉晚霞，不经意间盈笑回眸。</span></div>
+      <div class="progress-row" hidden>
+        <div class="progress" id="progress" role="slider" tabindex="-1" aria-hidden="true" aria-label="播放进度" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-disabled="true" data-available="false">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-thumb" aria-hidden="true"></span>
+        </div>
+        <span class="playback-time" id="playbackTime" aria-hidden="true">0:00 / --:--</span>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="view.js"></script>
+</body>
+</html>

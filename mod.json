@@ -1,0 +1,15 @@
+{
+  "folium": 1,
+  "id": "taskbar-mini",
+  "name": "任务栏迷你播放器",
+  "version": "0.1.22",
+  "author": "MoliYunagi",
+  "description": "Windows 任务栏迷你播放器：专辑封面、歌曲信息、播放控制、逐字歌词、可拖动进度条、歌词外观设置与后台节流适配。",
+  "main": "index.cjs",
+  "client": "client.mjs",
+  "permissions": [
+    "playback.control"
+  ],
+  "folia": ">=0.7.29 <0.8.0",
+  "preview": "preview.png"
+}
